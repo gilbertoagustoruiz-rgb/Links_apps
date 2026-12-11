@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administrar enlaces · Below Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--navy:#0b1f4b;--org:#f26b1d;--card:#f4f6fa;--line:#e2e6ee;--ink:#0a1020;--mut:#5a6478}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 16px Montserrat,sans-serif}
+.brand i{width:34px;height:34px;border-radius:8px;background:var(--org);display:grid;place-items:center;font-style:normal;font-weight:800}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.o{background:var(--org);color:#fff}.g{background:rgba(255,255,255,.14);color:#fff}.l{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.login{max-width:400px;margin:70px auto;padding:0 20px}
+.login h1{font-size:30px;margin-bottom:6px}
+.login p{color:var(--mut);margin:0 0 20px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.err{color:#c62828;font-size:14px;min-height:1.3em;margin:10px 0}
+.ok{color:#0f8a6a}
+main.wrap{padding-top:26px;padding-bottom:120px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.bar h1{font-size:28px}
+.bar p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.rows{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:1.1fr 2fr 1fr 1.6fr 44px;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.r input{background:#fff;padding:9px 10px}
+.r.new{border-color:var(--org)}
+.del{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:22px}
+.del:hover{background:#fde4e4;color:#c62828}
+.hd{display:grid;grid-template-columns:1.1fr 2fr 1fr 1.6fr 44px;gap:8px;padding:0 11px 4px;font-size:13px;color:var(--mut);font-weight:600}
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.save .wrap{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.save .msg{margin-right:auto;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hd{display:none}.r{grid-template-columns:1fr 44px}.r input{grid-column:1}.r .del{grid-column:2;grid-row:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i>B</i>Administrar portal de apps</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn g" href="__PORTAL_URL__" target="_blank" rel="noopener">Ver portal</a>
+    <button class="btn g" id="out" type="button" hidden>Cerrar sesión</button>
+  </div>
+</div></header>
+
+<form class="login" id="lg" hidden>
+  <h1>Ingreso de administrador</h1>
+  <p>Solo el administrador puede agregar, editar o eliminar enlaces.</p>
+  <label for="u">Usuario</label><input id="u" autocomplete="username" required>
+  <label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+  <p class="err" id="le"></p>
+  <button class="btn o" type="submit" id="lb" style="width:100%;justify-content:center">Ingresar</button>
+</form>
+
+<main class="wrap" id="ed" hidden>
+  <div class="bar">
+    <div><h1>Enlaces del portal</h1><p>Edita directamente en la lista y pulsa Guardar. El portal se actualiza en aproximadamente 1 minuto.</p></div>
+    <button class="btn o" id="add" type="button">+ Agregar enlace</button>
+  </div>
+  <div class="hd"><span>Nombre</span><span>Enlace (https://)</span><span>Categoría</span><span>Descripción</span><span></span></div>
+  <div class="rows" id="rows"></div>
+  <datalist id="cats"></datalist>
+</main>
+
+<div class="save" id="sv" hidden><div class="wrap">
+  <span class="msg" id="sm">Sin cambios</span>
+  <button class="btn l" type="button" id="undo">Descartar cambios</button>
+  <button class="btn o" type="button" id="save">Guardar</button>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],orig='[]',sha='',dirty=false;
+const api=(p,m='GET',b)=>fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,credentials:'same-origin'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||('Error '+r.status));e.status=r.status;throw e}return j});
+
+function view(v){$('#lg').hidden=v!=='login';$('#ed').hidden=$('#sv').hidden=v!=='edit';$('#out').hidden=v!=='edit';if(v==='login')$('#u').focus()}
+function msg(t,cls){const m=$('#sm');m.textContent=t;m.className='msg '+(cls||'')}
+function mark(){dirty=JSON.stringify(rows)!==orig;msg(dirty?'Tienes cambios sin guardar':'Sin cambios');$('#save').disabled=!dirty;$('#undo').disabled=!dirty}
+function cats(){$('#cats').innerHTML=[...new Set(rows.map(r=>r.categoria).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join('')}
+function draw(){
+  $('#rows').innerHTML=rows.map((r,i)=>`<div class="r${r._n?' new':''}" data-i="${i}">
+    <input data-k="name" value="${esc(r.name)}" placeholder="Nombre" aria-label="Nombre" maxlength="60">
+    <input data-k="url" value="${esc(r.url)}" placeholder="https://" aria-label="Enlace" inputmode="url">
+    <input data-k="categoria" value="${esc(r.categoria)}" placeholder="Categoría" aria-label="Categoría" list="cats" maxlength="40">
+    <input data-k="descripcion" value="${esc(r.descripcion)}" placeholder="Descripción (opcional)" aria-label="Descripción" maxlength="110">
+    <button type="button" class="del" data-del="${i}" aria-label="Eliminar ${esc(r.name)}">×</button></div>`).join('')||'<p style="color:var(--mut)">No hay enlaces. Agrega el primero.</p>';
+  cats();mark();
+}
+const strip=()=>rows.map(({_n,...r})=>r);
+
+async function load(){
+  try{const j=await api('links');sha=j.sha;rows=(j.links||[]).map(l=>({name:l.name||'',url:l.url||'',categoria:l.categoria||l.cat||'',descripcion:l.descripcion||l.desc||''}));orig=JSON.stringify(rows);view('edit');draw()}
+  catch(e){if(e.status===401)view('login');else{view('login');$('#le').textContent=e.message}}
+}
+
+$('#lg').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#lb');b.disabled=true;$('#le').textContent='';
+  try{await api('login','POST',{user:$('#u').value.trim(),password:$('#p').value});$('#p').value='';await load()}
+  catch(err){$('#le').textContent=err.message}
+  b.disabled=false;
+});
+$('#out').addEventListener('click',async()=>{await api('logout','POST',{}).catch(()=>{});rows=[];view('login')});
+$('#rows').addEventListener('input',e=>{const t=e.target,i=+t.closest('.r').dataset.i;rows[i][t.dataset.k]=t.value;if(t.dataset.k==='categoria')cats();mark()});
+$('#rows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){rows.splice(+d.dataset.del,1);draw()}});
+$('#add').addEventListener('click',()=>{rows.unshift({name:'',url:'https://',categoria:'',descripcion:'',_n:1});draw();$('#rows input').focus()});
+$('#undo').addEventListener('click',()=>{rows=JSON.parse(orig);draw()});
+$('#save').addEventListener('click',async()=>{
+  const data=strip().map(r=>({name:r.name.trim(),url:r.url.trim(),categoria:r.categoria.trim(),descripcion:r.descripcion.trim()}));
+  const bad=data.findIndex(r=>!r.name||!r.categoria||!/^https:\/\/\S+$/i.test(r.url));
+  if(bad>=0){msg('Fila '+(bad+1)+': completa nombre, categoría y un enlace que empiece con https://','err');document.querySelectorAll('.r')[bad]?.querySelector('input')?.focus();return}
+  const b=$('#save');b.disabled=true;msg('Guardando…');
+  try{const j=await api('links','PUT',{links:data,sha});sha=j.sha;rows=j.links;orig=JSON.stringify(rows);draw();msg('Guardado. El portal se actualiza en aproximadamente 1 minuto.','ok')}
+  catch(e){if(e.status===401){msg('Tu sesión venció: vuelve a ingresar. Tus cambios siguen en pantalla.','err');}else msg(e.message,'err');b.disabled=false}
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+load();
+}
+</script>
+</body>
+</html>
