@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de aplicaciones Below Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#0b1f4b;--org:#f26b1d;--bg:light-dark(#ffffff,#070f24);--card:light-dark(#f4f6fa,#0f1d40);--line:light-dark(#e2e6ee,#1d2c55);--ink:light-dark(#0a1020,#eef1f8);--mut:light-dark(#5a6478,#9aa6c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:36px 0 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:var(--org);opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif}
+.brand i{width:34px;height:34px;border-radius:8px;background:var(--org);display:grid;place-items:center;font-style:normal;font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:16ch}
+.hero p{color:#c9d3ea;margin:10px 0 22px;max-width:60ch}
+.search{display:flex;background:#fff;border-radius:12px;max-width:640px;padding:4px 4px 4px 16px;align-items:center;gap:8px}
+.search svg{flex:none;color:#5a6478}
+.search input{flex:1;border:0;outline:0;padding:12px 4px;background:transparent;color:#0a1020}
+.search kbd{font:12px Inter;color:#5a6478;border:1px solid #d5dae4;border-radius:6px;padding:2px 7px;margin-right:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:9px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--org);border-color:var(--org);font-weight:600}
+.chip b{font-weight:500;opacity:.7;margin-left:4px}
+.adm{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.o{background:var(--org);color:#fff}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}
+.btn.l{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:#c62828;color:#fff}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><i>B</i>Below Trade · Coordinación y Gerencia</div>
+    </div>
+    <h1>Todas nuestras apps, en un solo lugar</h1>
+    <p>Busca la herramienta que necesitas o filtra por área. Cada tarjeta abre la aplicación en una pestaña nueva.</p>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar app, reporte o formulario…" aria-label="Buscar aplicación" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por área"></div>
+  </div>
+</header>
+
+<style>
+main.wrap{padding-top:30px;padding-bottom:60px}
+.sec{margin-bottom:34px}
+.sec h2{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec h2 span{font:500 14px Inter;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.app{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.app:hover{transform:translateY(-2px);border-color:var(--org)}
+.ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 17px Montserrat,sans-serif}
+.app h3{font-size:16px;line-height:1.25;margin-bottom:3px}
+.app p{margin:0;font-size:14px;color:var(--mut);line-height:1.4}
+.app small{display:block;margin-top:6px;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{position:absolute;top:6px;right:6px;display:flex;gap:2px}
+.tb{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--mut);display:grid;place-items:center}
+.tb:hover{background:var(--line);color:var(--ink)}
+.tb.on{color:var(--org)}
+.app .tx{padding-right:44px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mut)}
+.empty h2{color:var(--ink);font-size:24px;margin-bottom:8px}
+.empty .btn{margin:14px 6px 0}
+.msg{color:var(--mut);padding:20px 0}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap">
+  <div id="list"><p class="msg" id="loading">Cargando enlaces…</p></div>
+</main>
+<footer><div class="wrap">Portal interno de Below Trade S.A.C. · Para agregar o cambiar apps, edita el archivo links.json del repositorio. Las estrellas guardan tus favoritos solo en este navegador.</div></footer>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#0b1f4b','#f26b1d','#1f6feb','#0f8a6a','#7a3cc9','#c2185b','#e0a100','#37474f'];
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
+const ini=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const okUrl=u=>/^https:\/\/[^\s]+$/i.test(u);
+let links=[],cat='Todas',q='',favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('portal-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('portal-favs',JSON.stringify([...favs]))}catch(e){}};
+const STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+const STARO='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+function cats(){const m=new Map();for(const l of links)m.set(l.cat,(m.get(l.cat)||0)+1);return [...m].sort((a,b)=>a[0].localeCompare(b[0],'es'))}
+function renderChips(){
+  const cs=cats();
+  const all=[['Todas',links.length]];
+  if(favs.size)all.push(['Favoritos',links.filter(l=>favs.has(l.id)).length]);
+  $('#chips').innerHTML=all.concat(cs).map(([c,n])=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<b>${n}</b></button>`).join('');
+}
+function card(l){
+  const f=favs.has(l.id);
+  return `<a class="app" href="${esc(l.url)}" target="_blank" rel="noopener">
+    <div class="ic" style="background:${hue(l.cat+l.name)}">${esc(ini(l.name))}</div>
+    <div class="tx"><h3>${esc(l.name)}</h3>${l.desc?`<p>${esc(l.desc)}</p>`:''}<small>${esc(host(l.url))}</small></div>
+    <div class="tools"><button type="button" class="tb${f?' on':''}" data-fav="${esc(l.id)}" aria-label="${f?'Quitar de':'Agregar a'} favoritos">${f?STAR:STARO}</button></div></a>`;
+}
+const sec=(t,ls)=>`<section class="sec"><h2>${esc(t)} <span>${ls.length} ${ls.length===1?'app':'apps'}</span></h2><div class="grid">${ls.map(card).join('')}</div></section>`;
+function render(){
+  renderChips();
+  const box=$('#list');
+  if(!links.length){box.innerHTML='<div class="empty"><h2>Aún no hay enlaces</h2><p>Agrega apps en el archivo links.json.</p></div>';return}
+  const t=q.toLowerCase();
+  const v=links.filter(l=>(cat==='Todas'||(cat==='Favoritos'?favs.has(l.id):l.cat===cat))&&(!t||(l.name+' '+(l.desc||'')+' '+l.cat+' '+l.url).toLowerCase().includes(t)));
+  if(!v.length){box.innerHTML=`<p class="msg">No hay apps que coincidan con “${esc(q)}”.</p>`;return}
+  const fv=v.filter(l=>favs.has(l.id));
+  if(cat==='Favoritos'){box.innerHTML=sec('Mis favoritos',fv);return}
+  const by=new Map();for(const l of v){if(!by.has(l.cat))by.set(l.cat,[]);by.get(l.cat).push(l)}
+  box.innerHTML=(fv.length&&cat==='Todas'&&!t?sec('Mis favoritos',fv):'')+[...by].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([c,ls])=>sec(c,ls.sort((a,b)=>a.name.localeCompare(b.name,'es')))).join('');
+}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;render()}});
+$('#list').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.preventDefault();const id=f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();render()}});
+fetch('links.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  links=(Array.isArray(d)?d:[]).filter(l=>l&&l.name&&okUrl(l.url||'')).map(l=>({id:l.url,name:String(l.name),url:l.url,cat:String(l.categoria||l.cat||'General'),desc:String(l.descripcion||l.desc||'')}));
+  render();
+}).catch(()=>{$('#list').innerHTML='<p class="msg">No se pudieron cargar los enlaces.</p>'});
+}
+</script>
+</body>
+</html>

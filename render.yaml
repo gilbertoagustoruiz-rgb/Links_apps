@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: links-apps
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /links.json
+        name: Cache-Control
+        value: no-cache

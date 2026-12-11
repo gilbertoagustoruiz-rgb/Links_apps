@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Asistencia en Curso",
+    "url": "https://docs.google.com/spreadsheets/d/1t-IO-VeqMsBbJs7THXzsmDFrw9MzK9amjMxcEA7KQOE/edit?gid=2049101651#gid=2049101651",
+    "categoria": "Administrativo",
+    "descripcion": ""
+  },
+  {
+    "name": "Market Share",
+    "url": "https://docs.google.com/spreadsheets/d/1xfj1Tp47YRdsr3YH5sp6rnvEtAVeg_S-gnjarTnPIvk/edit",
+    "categoria": "Administrativo",
+    "descripcion": ""
+  },
+  {
+    "name": "Reporte Visitas",
+    "url": "https://docs.google.com/spreadsheets/d/1TtfK9hjZMrvC1SQ8LAMiP6pVCIWoY1stzgzPCaEcyGw/edit?gid=0#gid=0",
+    "categoria": "Administrativo",
+    "descripcion": ""
+  },
+  {
+    "name": "Exhibiciones",
+    "url": "https://inventario-pdv-jv4c7.ondigitalocean.app/",
+    "categoria": "Comercial",
+    "descripcion": ""
+  },
+  {
+    "name": "Reporte Comercial",
+    "url": "https://sales-dashboard-gilbertoagustor.replit.app/",
+    "categoria": "Comercial",
+    "descripcion": ""
+  },
+  {
+    "name": "Versus Anuales",
+    "url": "https://reporte-vs-anual.onrender.com/",
+    "categoria": "Comercial",
+    "descripcion": ""
+  },
+  {
+    "name": "Inventario Plaza Vea",
+    "url": "https://docs.google.com/spreadsheets/d/1rLFaMsxKzzzL8eNMcEaAvqOWyBo7Fi2Wyw-etU3Mx7g/edit?usp=drive_web&ouid=105299959509327276494",
+    "categoria": "Distribución",
+    "descripcion": ""
+  },
+  {
+    "name": "Sugeridos Plaza Vea",
+    "url": "https://docs.google.com/spreadsheets/d/1nWJeqtP47_rFvTDUB1gTwjNarxYRgpDm8QqjsB0oEMk/edit?gid=4953537#gid=4953537",
+    "categoria": "Distribución",
+    "descripcion": ""
+  }
+]
